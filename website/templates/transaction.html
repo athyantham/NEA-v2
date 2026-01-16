@@ -1,0 +1,64 @@
+{% extends "base.html" %} {% block title %}New Transaction{% endblock %} {%
+block content %}
+<form method="POST">
+  <h3 align="center">New Transaction</h3>
+  <div class="form-group">
+    <label for="date">Transaction Date</label>
+    <input
+      type="date"
+      class="form-control"
+      id="date"
+      name="date"
+      placeholder="Date"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="transaction_type" class="form-label mt-2"
+      >Transaction Type</label
+    >
+    <select class="form-select" name="transaction_type" id="transaction_type">
+      <option value="">Select...</option>
+      <option value="BUY">Buy</option>
+      <option value="SELL">Sell</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label mt-4" for="ticker">Share Symbol</label>
+    <input
+      type="text"
+      class="form-control"
+      id="ticker"
+      name="ticker"
+      placeholder="Enter ticker symbol"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="quantity">Quantity</label>
+    <input
+      type="number"
+      class="form-control"
+      id="quantity"
+      name="quantity"
+      placeholder="Enter quantity"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="price_per_share">Price per share</label>
+    <input
+      type="number"
+      step="0.0001"
+      class="form-control"
+      id="price_per_share"
+      name="price_per_share"
+      placeholder="Price per share"
+    />
+  </div>
+
+  <br />
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends "base.html" %} {% block title %}Visualisations{% endblock %} {% block
+content %}
+<div class="row">
+  <div class="col-md-3">
+    <form method="POST">
+      <div class="form-group">
+        <label class="form-label mt-4" for="choose_stock">Stock Symbol</label>
+        <input
+          type="text"
+          class="form-control"
+          id="choose_stock"
+          name="choose_stock"
+          placeholder="Enter ticker symbol"
+        />
+      </div>
+      <div>
+        <label for="price_type" class="form-label mt-2"
+          >Open/High/Low/Close</label
+        >
+        <select class="form-select" id="price_type" name="price_type">
+          <option value="close_price">Close</option>
+          <option value="open_price">Open</option>
+          <option value="high_price">High</option>
+          <option value="low_price">Low</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="start_date">Start Date</label>
+        <input
+          type="date"
+          class="form-control"
+          id="start_date"
+          name="start_date"
+          placeholder="Start Date"
+        />
+      </div>
+      <div class="form-group">
+        <label for="end_date">End Date</label>
+        <input
+          type="date"
+          class="form-control"
+          id="end_date"
+          name="end_date"
+          placeholder="End Date"
+        />
+      </div>
+      <div class="form-group">
+        <label for="sma_period">Simple moving average period</label>
+        <input
+          type="number"
+          class="form-control"
+          id="sma_period"
+          name="sma_period"
+          placeholder="Enter period if simple moving average needed."
+        />
+      </div>
+      <br />
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+  </div>
+
+  <div class="col-md-9">
+    <div style="position: relative; height: 500px; width: 100%">
+      <canvas id="lineChart"></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  // console.log("Script running!");
+  // console.log("Labels:", {{ labels|tojson }});
+  // console.log("Values:", {{ values|tojson }});
+
+  var labelsData = {{ labels|tojson }};
+  var valuesData = {{ values|tojson }};
+  var sma_vals = {{ sma_vals|tojson }};
+  var sma_labels = {{ sma_labels|tojson }};
+  var ticker = {{ stock|tojson }};
+  var smaPeriod = {{ period|tojson }};
+
+  if (labelsData.length > 0 && valuesData.length > 0) {
+    var ctx = document.getElementById("lineChart").getContext("2d");
+    var lineChart = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: labelsData,
+        datasets: [{
+          label: ticker + " Price",
+          data: valuesData,
+          borderColor: 'rgb(75, 192, 192)',
+          backgroundColor: 'rgba(75, 192, 192, 0.2)',
+          fill: false,
+          lineTension: 0.1
+        },{
+          label: "Simple Moving Avg (Period: " + smaPeriod + ")",
+          data: sma_vals,
+          borderColor: 'rgb(192, 75, 192)',
+          backgroundColor: 'rgba(192, 75, 192, 0.2)',
+          fill: false,
+          lineTension: 0.1,
+          spanGaps: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: 'Date',
+              font: {
+                size: 14
+              }
+            }
+          },
+          y: {
+            beginAtZero: false,
+            title: {
+              display: true,
+              text: 'Price ($)',
+              font: {
+                size: 14
+              }
+            }
+          }
+        }
+      }
+    });
+  } else {
+    console.log("No data to display chart");
+  }
+</script>
+{% endblock %}

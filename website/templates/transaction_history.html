@@ -1,0 +1,40 @@
+{% extends "base.html" %} {% block title %}Visualisations{% endblock %} {% block
+content %}
+<div>
+  <form method="POST">
+    <div>
+      <label for="filter" class="form-label mt-2">Stock</label>
+      <select class="form-select" id="filter" name="filter">
+        <option value=""></option>
+        {% for stock in stocks %}
+        <option value="{{ stock[1] }}">{{ stock[0] }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+  <table class="table table-hover">
+    <thead>
+      <tr>
+        <th scope="col">Date</th>
+        <th scope="col">Stock</th>
+        <th scope="col">Company Name</th>
+        <th scope="col">Quantity</th>
+        <th scope="col">Value at BUY/SELL</th>
+        <th scope="col">Transaction Type</th>
+      </tr>
+      {% for purchase in purchases %}
+      <tr class="table-active">
+        <td>{{ purchase.date }}</td>
+        <td>{{ purchase.stock.symbol }}</td>
+        <td>{{ purchase.stock.company_name }}</td>
+        <td>{{ purchase.quantity }}</td>
+        <td>${{ purchase.price_per_share|round(2) }}</td>
+        <td>{{ purchase.transaction_type }}</td>
+      </tr>
+      {% endfor %}
+    </thead>
+  </table>
+  {% endblock %}
+</div>
